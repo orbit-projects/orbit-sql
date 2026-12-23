@@ -12,6 +12,7 @@ pytest
 ruff check src tests
 ruff format --check src tests
 mypy
+pip-audit --skip-editable --progress-spinner off
 ```
 
 Optional SDKs and live-service tests are described by the package README. Do not run an opt-in live test against a shared or production service unless its own documentation explicitly supports that use.
