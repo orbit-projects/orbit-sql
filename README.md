@@ -6,7 +6,8 @@ PostgreSQL implementations are installed from `orbit-sql-sqlite`, `orbit-sql-mys
 `orbit-sql-postgres` respectively.
 
 ```bash
-pip install orbit-core orbit-data orbit-sql orbit-sql-sqlite
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-sql -e ./orbit-sql-sqlite
 ```
 
 Applications use the same async `SQLDatabase`, bounded `SQLRow`, execution metadata and
