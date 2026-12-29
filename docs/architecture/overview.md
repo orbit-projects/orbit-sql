@@ -7,9 +7,8 @@ transaction-scoped units of work. It does not include a database driver. SQLite,
 PostgreSQL implementations are installed from `orbit-sql-sqlite`, `orbit-sql-mysql` and
 `orbit-sql-postgres` respectively.
 
-```bash
-pip install orbit-core orbit-data orbit-sql orbit-sql-sqlite
-```
+Install Orbit Core, Orbit Data, Orbit SQL, and a provider from the package source selected for the
+application. Provider packages stay separate so the contract does not choose a database driver.
 
 Applications use the same async `SQLDatabase`, bounded `SQLRow`, execution metadata and
 `SQLTransaction` types for each provider. Queries use positional `$1`, `$2`, … placeholders. Provider
@@ -47,7 +46,7 @@ Declared dependencies do not mean that optional providers or services are bundle
 
 ## Implementation layout
 
-Representative implementation files in this checkout:
+Representative source modules:
 
 - `src/orbit_sql/__init__.py`
 - `src/orbit_sql/adapter.py`
