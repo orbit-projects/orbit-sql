@@ -5,10 +5,8 @@ transaction-scoped units of work. It does not include a database driver. SQLite,
 PostgreSQL implementations are installed from `orbit-sql-sqlite`, `orbit-sql-mysql` and
 `orbit-sql-postgres` respectively.
 
-```bash
-# Run from the Orbit workspace root after checking out these sibling repositories.
-python -m pip install -e ./orbit-core -e ./orbit-data -e ./orbit-sql -e ./orbit-sql-sqlite
-```
+Install Orbit Core, Orbit Data, Orbit SQL, and one provider from the package source selected for the
+application. Provider packages remain separate so applications can choose a database driver.
 
 Applications use the same async `SQLDatabase`, bounded `SQLRow`, execution metadata and
 `SQLTransaction` types for each provider. Queries use positional `$1`, `$2`, … placeholders. Provider
@@ -43,11 +41,13 @@ The package-specific guides cover [architecture](docs/architecture/overview.md),
 
 ```bash
 python -m pip install -e '.[dev]'
-python -m pip install -e ../orbit-sql-sqlite
 pytest
 ruff check .
 mypy
 ```
+
+The unit suite uses the separately maintained SQLite adapter. Make that provider available in the
+development environment before running the suite.
 
 This package is in alpha and its API is not stable. Unit tests use the separate SQLite adapter;
 provider wire behavior and deployment characteristics need validation against live MySQL and

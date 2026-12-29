@@ -13,10 +13,10 @@ The application code lives in [`notes_app.py`](notes_app.py). It uses no ORM, se
 framework, or PostgreSQL driver. SQLite is Core's local baseline; the PostgreSQL adapter remains
 an optional package and is not required to run this example.
 
-From the `orbit-sql` workspace, install the checked-out packages and Core's development host:
+Make Orbit Core with its development host, Orbit Data, Orbit SQL, and the SQLite adapter available
+in the application environment. Start the example from this repository with:
 
 ```bash
-python -m pip install -e '../orbit-core[development-server]' -e ../orbit-data -e . -e ../orbit-sql-sqlite
 python -m uvicorn notes_app:runtime --app-dir examples --reload
 ```
 
@@ -40,12 +40,9 @@ migrations, or production deployment policy. Keep it
 on localhost; do not expose it publicly without adding the appropriate separately installed
 security and deployment integrations.
 
-The example is exercised by `tests/test_notes_example.py` using the separately installed
-`orbit-testing` ASGI client. In the `orbit-sql` development checkout, install that workspace before
-the package's development requirements, then run:
+The example test uses the separately maintained `orbit-testing` ASGI client. Make that package
+available in the development environment before running:
 
 ```bash
-python -m pip install -e ../orbit-testing
-python -m pip install -e '.[dev]'
 python -m pytest tests/test_notes_example.py
 ```

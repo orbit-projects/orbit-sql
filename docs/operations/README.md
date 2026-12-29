@@ -1,13 +1,8 @@
 # Orbit SQL: operations
 
-`orbit-sql` defines a common async API; a database driver is installed separately. Select the
-provider package explicitly for the deployment, for example:
-
-```bash
-python -m pip install orbit-core orbit-data orbit-sql orbit-sql-sqlite
-```
-
-Use `orbit-sql-mysql` or `orbit-sql-postgres` when the application needs those server databases.
+`orbit-sql` defines a common async API; database drivers remain in separate provider packages.
+Select and install one provider from the package source configured for the deployment. Use the
+SQLite, MySQL, or PostgreSQL adapter according to the database service.
 Provider-specific credentials, TLS settings, timeouts, pooling, and live-service requirements are
 documented by each adapter package.
 
